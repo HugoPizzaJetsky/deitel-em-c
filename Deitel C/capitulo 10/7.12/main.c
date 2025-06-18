@@ -4,6 +4,7 @@
 
 void embaralha(int baralho[][13]);
 void distribui(const int baralho[][13], const char *face[], const char *naipe[]);
+void analisa(const int mao[][2]);
 
 int main() {
 
@@ -39,8 +40,9 @@ void embaralha(int baralho[][13]){
 void distribui(const int baralho[][13], const char *face[], const char *naipe[]){
 
     int carta, linha, coluna;
+    int mao[5][2];
 
-    for(carta = 1; carta <= 52; carta++){
+    for(carta = 1; carta <= 5; carta++){
 
         for(linha = 0; linha <= 3; linha++){
 
@@ -48,11 +50,65 @@ void distribui(const int baralho[][13], const char *face[], const char *naipe[])
 
                 if(baralho[linha][coluna] == carta){
                     printf("%5s de %-8s\n", *(face + coluna), *(naipe + linha));
-                    if(carta % 5== 0){
-                        printf("\n");
-                    }
+                    mao[carta - 1][0] = linha;
+                    mao[carta - 1][1] = coluna;
                 }
             }
         }
+    }
+    analisa(mao);
+}
+
+void analisa(const int mao[][2]){
+
+    int i; 
+    int frequenciaFaces[13] = {0}, frequenciaNaipes[4] = {0};
+    int pares = 0, trinca = 0, quadra = 0, flush = 0, straigth = 0;
+    for(i = 0; i < 5; i++){
+
+        ++frequenciaFaces[mao[i][1]];
+        ++frequenciaNaipes[mao[i][0]];
+        straigth += mao[i][0];
+
+    }
+
+    for(i = 0; i < 13; i++){
+
+        if(frequenciaFaces[i] == 2){
+            ++pares;
+        }
+        if(frequenciaFaces[i] == 3){
+            ++trinca;
+        }
+        if(frequenciaFaces[i] == 4){
+            ++quadra;
+        }
+
+    }
+
+    for(i = 0; i < 5; i++){
+
+        if(frequenciaNaipes[i] == 5){
+          flush = 1;  
+        }
+    }
+
+    if(pares == 1){
+        printf("Temos um par\n");
+    }
+    else if(pares == 2){
+        printf("Temos dois pares\n");
+    }
+    else if(trinca == 1 && pares == 0){
+        printf("Temos uma trinca\n");
+    }
+    else if(quadra == 1){
+        printf("Temos uma quadra\n");
+    }
+    if(flush == 1){
+        printf("Temos um flush\n");
+    }
+    if(straigth == 10){
+        printf("Temos um straigth\n");
     }
 }
