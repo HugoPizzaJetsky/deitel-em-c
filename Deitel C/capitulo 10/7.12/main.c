@@ -40,23 +40,35 @@ void embaralha(int baralho[][13]){
 void distribui(const int baralho[][13], const char *face[], const char *naipe[]){
 
     int carta, linha, coluna;
-    int mao[5][2];
+    int mao1[5][2], mao2[5][2];
 
-    for(carta = 1; carta <= 5; carta++){
+    for(carta = 1; carta <= 10; carta++){
 
         for(linha = 0; linha <= 3; linha++){
 
             for(coluna = 0; coluna <=12; coluna++){
 
-                if(baralho[linha][coluna] == carta){
-                    printf("%5s de %-8s\n", *(face + coluna), *(naipe + linha));
-                    mao[carta - 1][0] = linha;
-                    mao[carta - 1][1] = coluna;
+                if(carta <= 5){
+                    if(baralho[linha][coluna] == carta){
+                        printf("%5s de %-8s\n", *(face + coluna), *(naipe + linha));
+                        mao1[carta - 1][0] = linha;
+                        mao1[carta - 1][1] = coluna;
+
+                    }
+                }
+                else{
+                    if(baralho[linha][coluna] == carta){
+                        printf("%5s de %-8s\n", face[coluna], naipe[linha]);
+                        mao2[carta - 6][0] = linha;
+                        mao2[carta - 6][1] = coluna;
+                    }
                 }
             }
         }
+        if(carta == 5){
+            printf("\n");
+        }
     }
-    analisa(mao);
 }
 
 void analisa(const int mao[][2]){
