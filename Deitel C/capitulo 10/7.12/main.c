@@ -4,7 +4,17 @@
 
 void embaralha(int baralho[][13]);
 void distribui(const int baralho[][13], const char *face[], const char *naipe[]);
-void analisa(const int mao[][2]);
+
+void contarNaipes(const int mao[][2], int *frequenciaNaipes);
+void contarFaces(const int mao[][2], int *frequenciaFaces);
+void ordenar(const int mao[][2]);
+
+int par(const int mao[][2]);
+int trinca(const int mao[][2]);
+int quadra(const int mao[][2]);
+int flush(const int mao[][2]);
+int straigth(const int mao[][2]);
+
 
 int main() {
 
@@ -71,56 +81,83 @@ void distribui(const int baralho[][13], const char *face[], const char *naipe[])
     }
 }
 
-void analisa(const int mao[][2]){
+void contarNaipes(const int mao[][2], int *frequenciaNaipes){
 
-    int i; 
-    int frequenciaFaces[13] = {0}, frequenciaNaipes[4] = {0};
-    int pares = 0, trinca = 0, quadra = 0, flush = 0, straigth = 0;
-    for(i = 0; i < 5; i++){
+    for(size_t i = 0; i < 5; i++){
 
-        ++frequenciaFaces[mao[i][1]];
-        ++frequenciaNaipes[mao[i][0]];
-        straigth += mao[i][0];
-
+        frequenciaNaipes[mao[i][0]]++;
     }
+}
 
-    for(i = 0; i < 13; i++){
+void contarFaces(const int mao[][2], int *frequenciaFaces){
+
+    for(size_t i = 0; i < 5; i++){
+
+        frequenciaFaces[mao[i][1]]++;
+    }
+}
+
+int par(const int mao[][2]){
+
+    int frequenciaFaces[13], par = 0;
+    contarFaces(mao, frequenciaFaces);
+    for(size_t i = 0; i < 13; i++){
 
         if(frequenciaFaces[i] == 2){
-            ++pares;
-        }
-        if(frequenciaFaces[i] == 3){
-            ++trinca;
+            par++;
         }
         if(frequenciaFaces[i] == 4){
-            ++quadra;
+            par += 2;
         }
-
     }
 
-    for(i = 0; i < 5; i++){
+    return par;
+}
 
+int trinca(const int mao[][2]){
+
+    int frequenciaFaces[13];
+    contarFaces(mao, frequenciaFaces);
+    for(size_t i = 0; i < 5; i++){
+        if(frequenciaFaces[i] == 3){
+            return 1;
+        }
+    }
+    return 0;
+}
+
+int quadra(const int mao[][2]){
+
+    int frequenciaFaces[13];
+    contarFaces(mao, frequenciaFaces);
+    for(size_t i = 0; i < 13; i++){
+        if(frequenciaFaces[i] == 4){
+            return 1;
+        }
+    }
+    return 0;
+}
+
+int flush(const int mao[][2]){
+
+    int frequenciaNaipes[4];
+    contarNaipes(mao, frequenciaNaipes);
+    for(size_t i = 0; i < 4; i++){
         if(frequenciaNaipes[i] == 5){
-          flush = 1;  
+            return 1;
         }
     }
+    return 0;
+}
 
-    if(pares == 1){
-        printf("Temos um par\n");
+int straigth(const int mao[][2]){
+
+    //ordenar(mao);
+    for(size_t i = 0; i < 4; i++){
+        if(mao[i][0] < mao[i + 1][0]){
+            continue;
+        }
+        else return 0;
     }
-    else if(pares == 2){
-        printf("Temos dois pares\n");
-    }
-    else if(trinca == 1 && pares == 0){
-        printf("Temos uma trinca\n");
-    }
-    else if(quadra == 1){
-        printf("Temos uma quadra\n");
-    }
-    if(flush == 1){
-        printf("Temos um flush\n");
-    }
-    if(straigth == 10){
-        printf("Temos um straigth\n");
-    }
+    return 1;   
 }
